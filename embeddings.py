@@ -21,9 +21,14 @@ who why will with you your not no but all any each also than them they our
 
 
 def tokenize(text):
-    """Lower-case the text and return its useful words."""
+    """Lower-case the text and return its useful words.
+
+    A very light stemming step drops a final "s" so "pages" matches "page".
+    """
     words = re.findall(r"[a-z0-9]+", text.lower())
-    return [w for w in words if len(w) > 1 and w not in STOP_WORDS]
+    words = [w for w in words if len(w) > 1 and w not in STOP_WORDS]
+    return [w[:-1] if len(w) > 3 and w.endswith("s") and not w.endswith("ss") else w
+            for w in words]
 
 
 class TfidfEmbedder:
