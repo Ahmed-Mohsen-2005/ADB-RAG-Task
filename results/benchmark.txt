@@ -1,0 +1,18 @@
+Data: 1000 random unit vectors, dim=64, 10 queries, k=10, M=8, seed=0
+HNSW build time: 0.47 s, layer sizes (bottom -> top): [1000, 129, 20, 5, 1]
+
+Method         Recall@10    Mean query time (ms)    Vectors compared
+--------------------------------------------------------------------
+Exact k-NN          1.00                   0.128                1000
+HNSW ef=10          0.47                   0.197                 159
+HNSW ef=50          0.89                   0.516                 432
+
+HNSW trace for query 0 (ef=50):
+  entry point: node 520 on layer 4
+  layer 4: greedy walk from node 520 to node 520, then go down
+  layer 3: greedy walk from node 520 to node 520, then go down
+  layer 2: greedy walk from node 520 to node 255, then go down
+  layer 1: greedy walk from node 255 to node 946, then go down
+  layer 0: best-first search starts at node 946, visits 450 nodes
+  final candidates: [51, 960, 378, 946, 5, 199, 648, 65, 596, 985]
+  exact top-10:     [51, 960, 378, 946, 5, 199, 648, 975, 65, 596]
