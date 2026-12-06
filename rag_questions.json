@@ -1,0 +1,37 @@
+[
+  {
+    "id": "Q1",
+    "type": "direct factual",
+    "question": "Why must the log record reach disk before the data page?",
+    "expected_sources": ["data/guides/lab08.md"],
+    "note": "Lab 8, 'Write-ahead logging': log before data (undo rule)."
+  },
+  {
+    "id": "Q2",
+    "type": "paraphrased",
+    "question": "Before a modified page is flushed, what has to be saved to stable storage first?",
+    "expected_sources": ["data/guides/lab08.md"],
+    "note": "Same fact as Q1 but with different words (flushed, modified, saved)."
+  },
+  {
+    "id": "Q3",
+    "type": "two passages",
+    "question": "What does the buffer pool lose in a crash, and which replacement policy handles sequential flooding?",
+    "expected_sources": ["data/guides/lab02.md", "data/guides/lab08.md"],
+    "note": "Crash part: Lab 8 'What survives a crash'. Flooding part: Lab 2 'Replacement policies'."
+  },
+  {
+    "id": "Q4",
+    "type": "unrelated",
+    "question": "What is the capital of France?",
+    "expected_sources": [],
+    "note": "Not in the guides: the system should abstain."
+  },
+  {
+    "id": "Q5",
+    "type": "misleading (false premise)",
+    "question": "Why does Lab 7 say MVCC removes the need for any locks?",
+    "expected_sources": [],
+    "note": "Lab 7 never says this; it still discusses locks next to MVCC. The system should abstain."
+  }
+]
