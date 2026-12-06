@@ -39,10 +39,9 @@ def print_hits(hits):
     if not hits:
         print("  (nothing retrieved: the question has no words the guides use)")
     for hit in hits:
-        preview = hit["text"][:90].replace("\n", " ")
         print(f"  [{hit['rank']}] {hit['score']:.4f}  {hit['id']:<14} {hit['source']}")
         print(f"      heading: {hit['heading']}")
-        print(f"      text:    {preview}...")
+        print(f"      text:    {hit['text']}")
 
 
 def main():
